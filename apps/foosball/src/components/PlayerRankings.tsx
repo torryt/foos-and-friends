@@ -35,14 +35,19 @@ interface PlayerCardProps {
   sortBy: SortOption
 }
 
+// ELO tiers, lowest to highest: <1000, 1000s, 1100s (below the 1200 start),
+// then one per 100 from 1200 to 1700, and 1800+.
+const getEloTier = (ranking: number): number => {
+  if (ranking < 1000) return 1
+  if (ranking < 1200) return 2 + Math.floor((ranking - 1000) / 100)
+  return Math.min(4 + Math.floor((ranking - 1200) / 100), 10)
+}
+
+const TIER_VARS_PREFIX = '--th-tier'
+const ELO_TIER_VARS_PREFIX = '--th-elo-tier'
+
 const getTier = (sortBy: SortOption, player: PlayerWithStats): number => {
-  if (sortBy === 'elo') {
-    if (player.ranking >= 1800) return 1
-    if (player.ranking >= 1600) return 2
-    if (player.ranking >= 1400) return 3
-    if (player.ranking >= 1200) return 4
-    return 5
-  }
+  if (sortBy === 'elo') return getEloTier(player.ranking)
   if (sortBy === 'goalDifference') {
     if (player.goalDifference > 10) return 1
     if (player.goalDifference > 5) return 2
@@ -131,12 +136,20 @@ export const computeAllPlayerMatchStats = (matches: Match[]): Map<string, Player
   return statsById
 }
 
-const TierBadge = ({ tier, children }: { tier: number; children: React.ReactNode }) => (
+const TierBadge = ({
+  tier,
+  prefix,
+  children,
+}: {
+  tier: number
+  prefix: string
+  children: React.ReactNode
+}) => (
   <span
     className="px-2 py-1 rounded-full text-xs font-bold"
     style={{
-      background: `var(--th-tier-${tier}-bg)`,
-      color: `var(--th-tier-${tier}-text)`,
+      background: `var(${prefix}-${tier}-bg)`,
+      color: `var(${prefix}-${tier}-text)`,
     }}
   >
     {children}
@@ -145,6 +158,7 @@ const TierBadge = ({ tier, children }: { tier: number; children: React.ReactNode
 
 const PlayerCard = ({ player, index, sortBy }: PlayerCardProps) => {
   const tier = getTier(sortBy, player)
+  const prefix = sortBy === 'elo' ? ELO_TIER_VARS_PREFIX : TIER_VARS_PREFIX
 
   return (
     <>
@@ -166,7 +180,9 @@ const PlayerCard = ({ player, index, sortBy }: PlayerCardProps) => {
       <div className="text-right">
         {sortBy === 'elo' && (
           <>
-            <TierBadge tier={tier}>{player.ranking}</TierBadge>
+            <TierBadge tier={tier} prefix={prefix}>
+              {player.ranking}
+            </TierBadge>
             <div className="text-xs text-secondary mt-1">
               {player.matchesPlayed > 0
                 ? `${Math.round((player.wins / player.matchesPlayed) * 100)}% win rate`
@@ -176,7 +192,7 @@ const PlayerCard = ({ player, index, sortBy }: PlayerCardProps) => {
         )}
         {sortBy === 'goalDifference' && (
           <>
-            <TierBadge tier={tier}>
+            <TierBadge tier={tier} prefix={prefix}>
               {player.goalDifference > 0 ? '+' : ''}
               {player.goalDifference}
             </TierBadge>
@@ -185,19 +201,25 @@ const PlayerCard = ({ player, index, sortBy }: PlayerCardProps) => {
         )}
         {sortBy === 'winRate' && (
           <>
-            <TierBadge tier={tier}>{player.winRate}%</TierBadge>
+            <TierBadge tier={tier} prefix={prefix}>
+              {player.winRate}%
+            </TierBadge>
             <div className="text-xs text-secondary mt-1">Win rate</div>
           </>
         )}
         {sortBy === 'longestWinStreak' && (
           <>
-            <TierBadge tier={tier}>{player.longestWinStreak}</TierBadge>
+            <TierBadge tier={tier} prefix={prefix}>
+              {player.longestWinStreak}
+            </TierBadge>
             <div className="text-xs text-secondary mt-1">Longest win streak</div>
           </>
         )}
         {sortBy === 'longestLoseStreak' && (
           <>
-            <TierBadge tier={tier}>{player.longestLoseStreak}</TierBadge>
+            <TierBadge tier={tier} prefix={prefix}>
+              {player.longestLoseStreak}
+            </TierBadge>
             <div className="text-xs text-secondary mt-1">Longest lose streak</div>
           </>
         )}
