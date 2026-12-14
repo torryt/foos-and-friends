@@ -35,14 +35,22 @@ interface PlayerCardProps {
   sortBy: SortOption
 }
 
+// ELO uses its own finer scale: one tier per 100 points from 1200 to 1800
+// (8 tiers, 1 = most prestigious). Other sort options use the 5-tier scale.
+const ELO_TIER_FLOOR = 1200
+const ELO_TIER_STEP = 100
+const ELO_TIER_COUNT = 8
+
+const getEloTier = (ranking: number): number => {
+  const steps = Math.floor((ranking - ELO_TIER_FLOOR) / ELO_TIER_STEP)
+  const clamped = Math.max(-1, Math.min(ELO_TIER_COUNT - 2, steps))
+  return ELO_TIER_COUNT - 1 - clamped
+}
+
+const getTierVar = (sortBy: SortOption, player: PlayerWithStats): string =>
+  sortBy === 'elo' ? `elo-tier-${getEloTier(player.ranking)}` : `tier-${getTier(sortBy, player)}`
+
 const getTier = (sortBy: SortOption, player: PlayerWithStats): number => {
-  if (sortBy === 'elo') {
-    if (player.ranking >= 1800) return 1
-    if (player.ranking >= 1600) return 2
-    if (player.ranking >= 1400) return 3
-    if (player.ranking >= 1200) return 4
-    return 5
-  }
   if (sortBy === 'goalDifference') {
     if (player.goalDifference > 10) return 1
     if (player.goalDifference > 5) return 2
@@ -131,12 +139,12 @@ export const computeAllPlayerMatchStats = (matches: Match[]): Map<string, Player
   return statsById
 }
 
-const TierBadge = ({ tier, children }: { tier: number; children: React.ReactNode }) => (
+const TierBadge = ({ tier, children }: { tier: string; children: React.ReactNode }) => (
   <span
     className="px-2 py-1 rounded-full text-xs font-bold"
     style={{
-      background: `var(--th-tier-${tier}-bg)`,
-      color: `var(--th-tier-${tier}-text)`,
+      background: `var(--th-${tier}-bg)`,
+      color: `var(--th-${tier}-text)`,
     }}
   >
     {children}
@@ -144,7 +152,7 @@ const TierBadge = ({ tier, children }: { tier: number; children: React.ReactNode
 )
 
 const PlayerCard = ({ player, index, sortBy }: PlayerCardProps) => {
-  const tier = getTier(sortBy, player)
+  const tier = getTierVar(sortBy, player)
 
   return (
     <>
