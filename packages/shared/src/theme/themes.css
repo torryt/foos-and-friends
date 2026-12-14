@@ -53,6 +53,24 @@
   --th-tier-5-bg: linear-gradient(to right, #ffe4e6, #fbcfe8);
   --th-tier-5-text: #9f1239;
 
+  /* ELO tiers: one per 100 ELO, 1 (1800+) = most prestigious, 8 (<1200) = least */
+  --th-elo-tier-1-bg: linear-gradient(to right, #fef08a, #fcd34d);
+  --th-elo-tier-1-text: #713f12;
+  --th-elo-tier-2-bg: linear-gradient(to right, #f3e8ff, #e879f9);
+  --th-elo-tier-2-text: #701a75;
+  --th-elo-tier-3-bg: linear-gradient(to right, #ede9fe, #c4b5fd);
+  --th-elo-tier-3-text: #5b21b6;
+  --th-elo-tier-4-bg: linear-gradient(to right, #dbeafe, #93c5fd);
+  --th-elo-tier-4-text: #1e40af;
+  --th-elo-tier-5-bg: linear-gradient(to right, #cffafe, #a5f3fc);
+  --th-elo-tier-5-text: #155e75;
+  --th-elo-tier-6-bg: linear-gradient(to right, #d1fae5, #bbf7d0);
+  --th-elo-tier-6-text: #065f46;
+  --th-elo-tier-7-bg: linear-gradient(to right, #f1f5f9, #cbd5e1);
+  --th-elo-tier-7-text: #334155;
+  --th-elo-tier-8-bg: linear-gradient(to right, #ffedd5, #fed7aa);
+  --th-elo-tier-8-text: #9a3412;
+
   /* Season trophies + milestone badges (podium metals) */
   --th-trophy-gold-1: #fbd75e;
   --th-trophy-gold-2: #d4930b;
@@ -135,6 +153,24 @@
   --th-tier-4-text: #ffc45c;
   --th-tier-5-bg: rgba(255, 92, 138, 0.12);
   --th-tier-5-text: #ff5c8a;
+
+  /* ELO tiers: 1 (1800+) = most prestigious, 8 (<1200) = least */
+  --th-elo-tier-1-bg: rgba(255, 215, 94, 0.16);
+  --th-elo-tier-1-text: #ffd75e;
+  --th-elo-tier-2-bg: rgba(240, 120, 255, 0.14);
+  --th-elo-tier-2-text: #f078ff;
+  --th-elo-tier-3-bg: rgba(157, 123, 255, 0.12);
+  --th-elo-tier-3-text: #9d7bff;
+  --th-elo-tier-4-bg: rgba(94, 160, 255, 0.12);
+  --th-elo-tier-4-text: #5ea0ff;
+  --th-elo-tier-5-bg: rgba(83, 232, 255, 0.12);
+  --th-elo-tier-5-text: #53e8ff;
+  --th-elo-tier-6-bg: rgba(62, 224, 138, 0.12);
+  --th-elo-tier-6-text: #3ee08a;
+  --th-elo-tier-7-bg: rgba(165, 180, 200, 0.12);
+  --th-elo-tier-7-text: #a5b4c8;
+  --th-elo-tier-8-bg: rgba(255, 140, 80, 0.12);
+  --th-elo-tier-8-text: #ff8c50;
 
   /* Season trophies + milestone badges — neon-tinted metals, allowed a soft glow */
   --th-trophy-gold-1: #ffe38a;
